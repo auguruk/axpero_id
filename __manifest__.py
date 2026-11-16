@@ -1,6 +1,6 @@
 {
     'name': 'Axpero User Company Identity',
-    'version': '19.0.1.2.0',
+    'version': '20.0.1.2.0',
     'category': 'Discuss/Email',
     'summary': 'Per-company email address and signature for users',
     'description': """
@@ -34,11 +34,10 @@ Features
     'website': 'https://www.axpero.com',
     'depends': ['mail', 'base'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/res_users_company_email_rules.xml',
         'views/res_users_company_email_views.xml',
         'views/res_users_views.xml',
         'views/mail_mail_views.xml',
+        'security/ir.access.csv',
     ],
     'installable': True,
     'application': False,

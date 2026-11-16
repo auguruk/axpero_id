@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+rule_res_users_company_email_own,User Company Email: own records only,res.users.company.email,base.group_user,crud,"[('user_id', '=', user.id)]"
+rule_res_users_company_email_admin,User Company Email: admin unrestricted,res.users.company.email,base.group_system,crud,
