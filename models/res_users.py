@@ -30,7 +30,7 @@ class ResUsers(models.Model):
 
     @property
     def SELF_READABLE_FIELDS(self):
-        return super().SELF_READABLE_FIELDS + ['company_email_ids']
+        return super().SELF_READABLE_FIELDS + ['company_email_ids', 'company_ids']
 
     @property
     def SELF_WRITEABLE_FIELDS(self):
