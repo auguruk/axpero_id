@@ -1,6 +1,6 @@
 {
     'name': 'Axpero User Company Identity',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
     'category': 'Discuss/Email',
     'summary': 'Per-company email address and signature for users',
     'description': """
@@ -27,6 +27,8 @@ Features
   admins retain full access.
 * Company email addresses must use a domain of that company: the domain of
   the company's own email address or its email (alias) domain.
+* No "-- " separator line above the signature, in the composer or in the
+  emails Odoo sends.
 * **Resend** button on sent emails (Settings > Technical > Emails): sends a
   copy with a new Message-Id to the same recipients; the original is kept.
     """,
@@ -40,6 +42,11 @@ Features
         'views/res_users_views.xml',
         'views/mail_mail_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'axpero_id/static/src/js/res_users_model_patch.js',
+        ],
+    },
     'installable': True,
     'application': False,
     'auto_install': False,
