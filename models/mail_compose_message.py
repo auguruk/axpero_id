@@ -1,5 +1,7 @@
 import re
 
+from markupsafe import Markup
+
 from odoo import api, models
 from odoo.tools import formataddr
 
@@ -94,13 +96,32 @@ class MailComposeMessage(models.TransientModel):
             result['email_from'] = formataddr((user.name or '', config.email))
 
         # --- body / signature -------------------------------------------------
-        # Only inject when we have a company-specific signature AND the body
-        # field was actually requested and returned something.
-        if config.signature and 'body' in fields_list:
+        # With a template, the body is computed from it after default_get: a
+        # body given here would stop that (the composer would only hold the
+        # signature), so the signature is added in _compute_body instead.
+        template = result.get('template_id') or self.env.context.get('default_template_id')
+        if config.signature and 'body' in fields_list and not template:
             body = result.get('body') or ''
             result['body'] = _replace_signature(body, config.signature)
 
         return result
+
+    # -------------------------------------------------------------------------
+    # Override: _compute_body (body rendered from a template)
+    # -------------------------------------------------------------------------
+
+    def _compute_body(self):
+        """The template's body, then the company signature in place of (or
+        after) the signature it holds."""
+        super()._compute_body()
+        config = self._get_current_user_company_config()
+        if not config or not config.signature:
+            return
+        for composer in self:
+            if (composer.template_id and composer.body
+                    and composer.composition_mode == 'comment'
+                    and not composer.composition_batch):
+                composer.body = Markup(_replace_signature(str(composer.body), config.signature))
 
     # -------------------------------------------------------------------------
     # Override: _compute_email_from (Odoo 17+ stored-compute path)

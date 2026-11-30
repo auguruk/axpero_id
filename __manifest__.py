@@ -1,6 +1,6 @@
 {
     'name': 'Axpero User Company Identity',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.3.1',
     'category': 'Discuss/Email',
     'summary': 'Per-company email address and signature for users',
     'description': """
