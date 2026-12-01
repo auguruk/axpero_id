@@ -13,25 +13,25 @@ all_bullets = true
 
 [[tool.towncrier.type]]
 directory = "feature"
-name = "Axpero User Company Identity"
+name = "Features"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "bugfix"
-name = "Axpero User Company Identity"
+name = "Bug fixes"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "removal"
-name = "Axpero User Company Identity"
+name = "Removals and deprecations"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "doc"
-name = "Axpero User Company Identity"
+name = "Documentation"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "misc"
-name = "Axpero User Company Identity"
+name = "Other changes"
 showcontent = true
